@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pendientes — Ruskiña Joyería</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f0f0f0;
+    --surface: #f0f0f0;
+    --product-surface: #FBF7F4;
+    --menu-bg: #ffffff;
+    --dark: #17130f;
+    --mid: #6f6962;
+    --light: #a49b91;
+    --line: rgba(23,19,15,.14);
+    --white: #ffffff;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Poppins', Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    letter-spacing: 0;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    font-weight: 500 !important;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: -.02em;
+  }
+
+  p, a, button, input,
+  .nav-links a, .cat-nav a, .section-link,
+  .footer-col a, .footer-tagline, .editorial-body,
+  .newsletter-sub, .product-card__material, .product-card__price {
+    font-family: var(--font-body);
+    font-weight: 300;
+  }
+
+  .product-card__name, .cat-card-name {
+    font-family: var(--font-heading);
+    font-weight: 500 !important;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: -.01em;
+  }
+
+  a { color: inherit; }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announce {
+    background: #17130f;
+    color: #ffffff;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: .04em;
+    padding: 9px 20px;
+    line-height: 1.2;
+    border-bottom: 1px solid rgba(0,0,0,.05);
+    text-transform: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 20px;
+    height: 72px;
+    background: var(--menu-bg);
+    border-bottom: 1px solid rgba(23,19,15,.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+    nav.breadcrumb {
+      z-index: 2;
+      justify-content: start;
+    }
+
+  .nav-logo {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+    text-decoration: none;
+    line-height: 0;
+  }
+
+  .nav-logo-img {
+    display: block;
+    width: auto;
+    height: 34px;
+    max-width: 158px;
+    background: transparent;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    flex-direction: column;
+    gap: 0;
+    list-style: none;
+    background: var(--menu-bg);
+    border-bottom: 1px solid rgba(23,19,15,.1);
+    box-shadow: 0 18px 36px rgba(23,19,15,.08);
+  }
+
+  .nav-links.is-open { display: flex; }
+  .nav-links li { border-top: 1px solid rgba(23,19,15,.09); }
+
+  .nav-links a {
+    display: block;
+    padding: 16px 20px;
+    font-size: 11px;
+    letter-spacing: .05em;
+    color: var(--dark);
+    text-decoration: none;
+    transition: opacity .2s ease;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .nav-links a:hover { opacity: .55; }
+  .mobile-category-link { display: block; }
+
+  .nav-icons {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .nav-icons button, .nav-icons a {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border-radius: 50px;
+  }
+
+  .nav-icons svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--dark);
+    fill: none;
+    stroke-width: 1.35;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 50px;
+  }
+
+  .menu-toggle svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--dark);
+    fill: none;
+    stroke-width: 1.35;
+  }
+
+  /* ── CATEGORY NAV ── */
+  .cat-nav {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(23,19,15,.1);
+    background: var(--menu-bg);
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cat-nav::-webkit-scrollbar { display: none; }
+
+  .cat-nav a {
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: var(--dark);
+    text-decoration: none;
+    transition: opacity .2s ease;
+    text-transform: uppercase;
+  }
+
+  .cat-nav a:hover { opacity: .55; }
+  .cat-nav a.active {
+    border-bottom: 1.5px solid var(--dark);
+    padding-bottom: 2px;
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    padding: 16px 20px 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb a, .breadcrumb span {
+    font-size: 10px;
+    letter-spacing: .04em;
+    color: var(--light);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color .2s ease;
+  }
+
+  .breadcrumb a:hover { color: var(--mid); }
+
+  .breadcrumb .sep {
+    color: var(--light);
+    font-size: 9px;
+    opacity: .6;
+  }
+
+  .breadcrumb .current {
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  /* ── CATEGORY HEADER ── */
+  .cat-header {
+    padding: 22px 20px 28px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cat-header__title {
+    font-size: clamp(36px, 5vw, 62px);
+    letter-spacing: -.035em;
+    color: var(--dark);
+    line-height: .95;
+    margin-bottom: 14px;
+  }
+
+  .cat-header__desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ── SUBCATEGORY PILLS ── */
+  .subcat-section {
+    padding: 24px 20px 20px;
+    background: var(--bg);
+  }
+
+  .subcat-label {
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  .subcat-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .subcat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+    border: 1px solid rgba(23,19,15,.18);
+    border-radius: 50px;
+    background: var(--white);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .subcat-pill:hover {
+    border-color: var(--dark);
+    background: var(--product-surface);
+  }
+
+  .subcat-pill.active {
+    border-color: var(--dark);
+    background: var(--dark);
+  }
+
+  .subcat-pill.active .subcat-pill__name { color: var(--white); }
+
+  .subcat-pill__img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: var(--product-surface);
+    flex-shrink: 0;
+  }
+
+  .subcat-pill__name {
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: var(--dark);
+    font-weight: 300;
+    white-space: nowrap;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1px solid var(--dark);
+    border-radius: 50px;
+    cursor: pointer;
+    padding: 9px 18px;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .filter-btn:hover {
+    background: var(--dark);
+    color: var(--white);
+  }
+
+  .filter-btn:hover svg { stroke: var(--white); }
+
+  .filter-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--dark);
+    fill: none;
+    stroke-width: 1.5;
+    transition: stroke .2s ease;
+  }
+
+  .filter-btn__label {
+    font-size: 10px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: inherit;
+    font-weight: 400;
+    font-family: var(--font-body);
+  }
+
+  .filter-count {
+    font-size: 10px;
+    letter-spacing: .04em;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  /* ── PRODUCTS GRID ── */
+  .products-section {
+    padding: 0 0 16px;
+    background: var(--bg);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px 10px;
+    background: var(--bg);
+  }
+
+  /* ── PRODUCT CARD (same as home) ── */
+  .product-card {
+    position: relative;
+    background: var(--product-surface);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+    min-width: 0;
+  }
+
+  .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(23,19,15,.08);
+  }
+
+  .product-card__img-wrap {
+    position: relative;
+    aspect-ratio: 1 / 1.24;
+    overflow: hidden;
+    background: var(--product-surface);
+    display: block;
+  }
+
+  .product-card__img-wrap::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 150px;
+    background: linear-gradient(to top, rgb(23 19 15 / 66%), rgba(23, 19, 15, 0));
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity .24s ease;
+  }
+
+  .product-card:hover .product-card__img-wrap::before { opacity: 1; }
+
+  .product-card__img-product,
+  .product-card__img-model {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .28s ease, transform .45s ease;
+    background: var(--product-surface);
+    display: block;
+  }
+
+  .product-card__img-product { z-index: 1; opacity: 1; }
+  .product-card__img-model { z-index: 2; opacity: 0; }
+  .product-card:hover .product-card__img-product { opacity: 0; }
+  .product-card:hover .product-card__img-model { opacity: 1; }
+
+  .product-card__tags {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    left: auto;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+  }
+
+  .tag {
+    font-family: var(--font-body);
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: .06em;
+    padding: 5px 9px;
+    background: rgba(255,255,255,.74);
+    color: var(--dark);
+    border: 1px solid rgba(23,19,15,.12);
+    border-radius: 50px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .tag.filled { background: var(--dark); color: var(--white); border-color: var(--dark); }
+  .product-card:hover .tag,
+  .product-card:hover .tag.filled { background: var(--dark); color: var(--white); border-color: var(--dark); }
+
+  .product-card__wish {
+    display: none;
+    position: absolute;
+    top: auto;
+    right: 16px;
+    bottom: 72px;
+    z-index: 8;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(23,19,15,.12);
+    border-radius: 50px;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity .2s ease, background .2s ease;
+    padding: 8px;
+  }
+
+  .product-card__wish svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--dark);
+    fill: none;
+    stroke-width: 1.25;
+  }
+
+  .product-card__wish:hover { opacity: .75; background: var(--white); }
+
+  .product-card__info {
+    padding: 16px 18px 24px;
+    position: relative;
+    z-index: 4;
+    background: var(--product-surface);
+    min-height: 124px;
+    border-top: 1px solid rgba(23,19,15,.06);
+  }
+
+  .product-card__name {
+    font-size: 17px;
+    color: var(--dark);
+    margin-bottom: 7px;
+    line-height: 1.12;
+    padding-right: 34px;
+  }
+
+  .product-card__material {
+    font-size: 10px;
+    line-height: 1.35;
+    color: var(--mid);
+    margin-bottom: 5px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .product-card__price {
+    font-size: 12px;
+    line-height: 1.25;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .product-card__stars { display: none; }
+
+  .product-card__swatches {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 50px;
+    border: 1px solid rgba(23,19,15,.18);
+    cursor: pointer;
+  }
+
+  .swatch.gold { background: #d9b66b; }
+  .swatch.silver { background: #bfc1c0; }
+  .swatch.active { border-color: var(--dark); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+
+  .product-card__add { display: none; }
+
+  .product-card__quick-sizes {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 6;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .24s ease, transform .24s ease;
+    pointer-events: none;
+  }
+
+  .product-card:hover .product-card__quick-sizes {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .product-card__size-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 2.6vw, 34px);
+    padding: 0 14px 16px;
+    color: var(--white);
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    text-shadow: 0 1px 8px rgba(0,0,0,.28);
+  }
+
+  .product-card__size-row span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+  }
+
+  .product-card__select-size {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--dark);
+    border-radius: 50px;
+    background: var(--white);
+    color: var(--dark);
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: .07em;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity .2s ease, background .2s ease, color .2s ease;
+  }
+
+  .product-card__select-size:hover {
+    background: var(--dark);
+    color: var(--white);
+    opacity: 1;
+  }
+
+  /* ── SEO BLOCK BOTTOM ── */
+  .seo-block {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 56px 20px 68px;
+    margin: 0 auto;
+  }
+
+  .seo-block__title {
+    font-size: clamp(22px, 3vw, 34px);
+    letter-spacing: -.03em;
+    color: var(--dark);
+    line-height: 1.05;
+    margin-bottom: 22px;
+  }
+
+  .seo-block__body {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--mid);
+    font-weight: 300;
+  }
+
+  .seo-block__body p { margin-bottom: 18px; }
+  .seo-block__body p:last-child { margin-bottom: 0; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--bg);
+    padding: 76px 20px;
+    text-align: left;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 520px);
+    gap: 42px;
+    align-items: end;
+    border-top: 1px solid var(--line);
+  }
+
+  .newsletter-title {
+    font-size: clamp(34px, 4.5vw, 56px);
+    letter-spacing: -.035em;
+    color: var(--dark);
+    margin-bottom: 14px;
+    line-height: .98;
+    max-width: 680px;
+  }
+
+  .newsletter-sub {
+    font-size: 12px;
+    color: var(--mid);
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 520px;
+    margin: 0;
+    border-bottom: 1px solid var(--dark);
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 13px 0;
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--dark);
+    outline: none;
+    font-weight: 300;
+  }
+
+  .newsletter-form input::placeholder { color: var(--mid); }
+
+  .newsletter-form button {
+    padding: 11px 18px;
+    margin-bottom: 7px;
+    background: transparent;
+    color: var(--dark);
+    border: 1px solid var(--dark);
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 9px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    transition: background .2s ease, color .2s ease, opacity .2s ease;
+    font-weight: 300;
+    white-space: nowrap;
+  }
+
+  .newsletter-form button:hover {
+    background: var(--dark);
+    color: var(--white);
+    opacity: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    color: var(--dark);
+    padding: 50px 20px 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 46px;
+    margin-bottom: 44px;
+  }
+
+  .footer-brand {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    letter-spacing: -.02em;
+    color: var(--dark);
+    margin-bottom: 16px;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    line-height: 1.75;
+    max-width: 280px;
+    color: var(--mid);
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--dark);
+    margin-bottom: 16px;
+    font-weight: 400 !important;
+    font-style: normal;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 9px; }
+
+  .footer-col ul li a {
+    font-size: 11px;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color .2s ease;
+    font-weight: 300;
+  }
+
+  .footer-col ul li a:hover { color: var(--dark); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .footer-copy { font-size: 10px; color: var(--mid); }
+
+  .footer-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .footer-credit {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: var(--mid);
+  }
+
+  .footer-credit a {
+    color: var(--dark);
+    text-decoration: none;
+    transition: opacity .2s ease;
+  }
+
+  .footer-credit a:hover { opacity: .5; }
+
+  .footer-socials { display: flex; gap: 16px; }
+
+  .footer-socials a {
+    color: var(--mid);
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  .footer-socials a:hover { color: var(--dark); }
+
+  img { background: var(--product-surface); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1180px) {
+    .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 34px; }
+  }
+
+  @media (max-width: 900px) {
+    .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .newsletter { grid-template-columns: 1fr; gap: 28px; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 768px) {
+    .announce { font-size: 9px; padding: 8px 14px; }
+
+    nav {
+      height: 60px;
+      padding: 0 14px;
+    }
+
+    .nav-logo-img { height: 30px; max-width: 118px; }
+    .nav-links { top: 60px; }
+    .cat-nav { display: none; }
+    .nav-icons { gap: 14px; }
+    .nav-icons svg { width: 18px; height: 18px; }
+
+    .breadcrumb { padding: 12px 14px 0; }
+    .cat-header { padding: 18px 14px 22px; }
+    .subcat-section { padding: 18px 14px 14px; }
+    .filter-bar { padding: 12px 14px; }
+    .products-grid { padding: 12px 6px; gap: 8px; }
+    .seo-block { padding: 44px 14px 54px; }
+    .newsletter { padding: 54px 16px; }
+    .newsletter-form { display: grid; grid-template-columns: 1fr; gap: 10px; border-bottom: 0; }
+    .newsletter-form input { border-bottom: 1px solid var(--dark); }
+    .newsletter-form button { width: max-content; padding: 11px 18px; margin-bottom: 0; }
+    footer { padding: 48px 16px 28px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; margin-bottom: 34px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .footer-bottom-right { justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-socials { justify-content: flex-start; }
+
+    .product-card__info { padding: 12px 12px 20px; min-height: 116px; }
+    .product-card__name { font-size: 15px; }
+    .product-card__price, .product-card__material { font-size: 9px; }
+    .product-card__quick-sizes { opacity: 0; }
+    .product-card__wish { right: 12px; bottom: 66px; padding: 7px; }
+    .tag { font-size: 7px; padding: 4px 7px; }
+    .product-card__tags { top: 8px; right: 8px; gap: 4px; }
+    .product-card__size-row { gap: 14px; padding: 0 8px 12px; font-size: 11px; }
+    .product-card__select-size { min-height: 42px; font-size: 9px; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-icons { gap: 10px; }
+    .nav-icons svg { width: 17px; height: 17px; }
+    .menu-toggle svg { width: 21px; height: 21px; }
+    .swatch { width: 9px; height: 9px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">Envío gratis en pedidos superiores a 80€  |  Pago seguro garantizado</div>
+
+<!-- NAV -->
+<nav>
+  <a aria-label="Ruskiña" class="nav-logo" href="index.html">
+    <img alt="Ruskiña" class="nav-logo-img" src="https://ruskina.seolifeteam.com/wp-content/uploads/2026/05/Ruskina-Logo.svg"/>
+  </a>
+  <ul class="nav-links" id="mainNavLinks">
+    <li class="hamburger-main-link"><a href="categorias.html">Tienda</a></li>
+    <li class="hamburger-main-link"><a href="#">Quiénes somos</a></li>
+    <li class="hamburger-main-link"><a href="#">Contacto</a></li>
+    <li class="mobile-category-link"><a href="categorias.html">Pulseras</a></li>
+    <li class="mobile-category-link"><a href="categorias.html">Collares</a></li>
+    <li class="mobile-category-link"><a href="categorias.html">Pendientes</a></li>
+    <li class="mobile-category-link"><a href="categorias.html">Aros</a></li>
+    <li class="mobile-category-link"><a href="categorias.html">Piercings</a></li>
+    <li class="mobile-category-link"><a href="categorias.html">Básicos</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button aria-label="Buscar" title="Buscar" type="button">
+      <svg viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" x2="22" y1="16.5" y2="22"></line></svg>
+    </button>
+    <button aria-label="Cesta" title="Cesta" type="button">
+      <svg viewbox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+    </button>
+    <button aria-controls="mainNavLinks" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" type="button">
+      <svg viewbox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav">
+  <a href="categorias.html">Pulseras</a>
+  <a href="categorias.html">Collares</a>
+  <a href="categorias.html" class="active">Pendientes</a>
+  <a href="categorias.html">Aros</a>
+  <a href="categorias.html">Piercings</a>
+  <a href="categorias.html">Básicos</a>
+</div>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Ruta de navegación">
+  <a href="index.html">Inicio</a>
+  <span class="sep">›</span>
+  <a href="categorias.html">Tienda</a>
+  <span class="sep">›</span>
+  <span class="current">Pendientes</span>
+</nav>
+
+<!-- CATEGORY HEADER -->
+<div class="cat-header">
+  <h1 class="cat-header__title">Pendientes</h1>
+  <p class="cat-header__desc">Pendientes bañados en oro 18k y plata de ley. Diseños atemporales para cada estilo, desde delicados básicos hasta piezas que marcan tendencia.</p>
+</div>
+
+<!-- SUBCATEGORIES -->
+<div class="subcat-section">
+  <p class="subcat-label">Explorar subcategorías</p>
+  <div class="subcat-list">
+    <a class="subcat-pill active" href="categorias.html">
+      <img class="subcat-pill__img" src="https://www.astridandmiyu.com/cdn/shop/files/Earrings_528fb9b5-db24-489a-bfbb-a6c7a512b556.png?v=1777625515&width=120" alt="Pendientes"/>
+      <span class="subcat-pill__name">Pendientes</span>
+    </a>
+    <a class="subcat-pill" href="categorias.html">
+      <img class="subcat-pill__img" src="https://www.astridandmiyu.com/cdn/shop/files/Sub_categories_Evergreen_Rings.png?v=1778146696&width=120" alt="Aros"/>
+      <span class="subcat-pill__name">Aros</span>
+    </a>
+    <a class="subcat-pill" href="categorias.html">
+      <img class="subcat-pill__img" src="https://www.astridandmiyu.com/cdn/shop/files/Sub_categories_Evergreen_NewIn.png?v=1778146702&width=120" alt="Piercings"/>
+      <span class="subcat-pill__name">Piercings</span>
+    </a>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn" type="button">
+    <svg viewbox="0 0 24 24">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="8" y1="12" x2="20" y2="12"></line>
+      <line x1="12" y1="18" x2="20" y2="18"></line>
+      <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"></circle>
+      <circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none" transform="translate(2,0)"></circle>
+    </svg>
+    <span class="filter-btn__label">Filtrar</span>
+  </button>
+  <span class="filter-count">24 productos</span>
+</div>
+
+<!-- PRODUCTS GRID -->
+<section class="products-section">
+  <div class="products-grid">
+
+    <!-- Producto 1 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag filled">Nuevo</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Pendientes Trebol" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM26-Q1C-HUG-ILL-TWST-G_a35cca5a-8765-4397-bf8a-eeb6218fec13.jpg?v=1767868314&width=540"/>
+        <img alt="Pendientes Trebol modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM26-Q1C-HUG-ILL-TWST-G_2.jpg?v=1767868314&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Pendientes TREBOL</div>
+        <div class="product-card__price">34,90 €</div>
+        <div class="product-card__material">Pendientes › Aros</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag">Icono</span><span class="tag filled">Nuevo</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Pendientes Bolboreta" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/products/AM22-Q4D1-HUG-CEL-G.jpg?v=1664960792&width=540"/>
+        <img alt="Pendientes Bolboreta modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/products/AM22-Q4D1-HUG-CEL-G_4.jpg?v=1664960792&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Pendientes BOLBORETA</div>
+        <div class="product-card__price">29,90 €</div>
+        <div class="product-card__material">Pendientes › Básicos</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+    <!-- Producto 3 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag filled">Tendencia</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Aro Oval" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/products/AUG-G-1_3d1a78d7-5d22-4b2a-a71d-3bcf3121ffd0.jpg?v=1664960403&width=540"/>
+        <img alt="Aro Oval modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/products/AM22-Q3D1-HUG-CS-BOL-G_2_528bc6af-05b5-4b50-8571-2068ca538a05.jpg?v=1664960403&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Aro OVAL</div>
+        <div class="product-card__price">26,90 €</div>
+        <div class="product-card__material">Pendientes › Aros</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+    <!-- Producto 4 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag filled">Tendencia</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Aro Rombo" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM25-Q3C-CUFF-WAV-G.jpg?v=1756889781&width=540"/>
+        <img alt="Aro Rombo modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM22-ENER-HUG-W-G2.jpg?v=1756889781&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Aro ROMBO</div>
+        <div class="product-card__price">29,90 €</div>
+        <div class="product-card__material">Pendientes › Aros</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+    <!-- Producto 5 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag filled">Tendencia</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Pendientes Orbita" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM24-Q4F-HUG-ILL-COS-G_1_63fd5d73-e222-4803-8789-4e41758abde1.jpg?v=1729265737&width=540"/>
+        <img alt="Pendientes Orbita modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM24-Q4F-HUG-ILL-COS-G_2_83460d8c-c358-448f-b3c0-96fdaf604582.jpg?v=1729265737&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Pendientes ORBITA</div>
+        <div class="product-card__price">64,90 €</div>
+        <div class="product-card__material">Pendientes › Aros</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+    <!-- Producto 6 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag filled">Nuevo</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Aros Perla" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM24-Q2PB-H-PRL-CHRM-G_1.jpg?v=1718795994&width=540"/>
+        <img alt="Aros Perla modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/AM24-Q2PB-H-PRL-CHRM-G_2.jpg?v=1718795994&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Pendientes PERLA</div>
+        <div class="product-card__price">44,90 €</div>
+        <div class="product-card__material">Pendientes › Básicos</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+    <!-- Producto 7 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag">Icono</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Aro Cosmic Star" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/products/AM22-Q3D1-R-CS-L-G_93ec256a-8db8-47b0-9c4f-2e1913bc99bd.jpg?v=1664960497&width=540"/>
+        <img alt="Aro Cosmic Star modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/products/AM22-Q3D1-R-CS-L-G_2_4792916b-7d49-47ab-8400-74161f888141.jpg?v=1664960497&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Aro COSMOS</div>
+        <div class="product-card__price">38,90 €</div>
+        <div class="product-card__material">Pendientes › Aros</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+    <!-- Producto 8 -->
+    <div class="product-card">
+      <div class="product-card__img-wrap">
+        <div class="product-card__tags"><span class="tag filled">Tendencia</span></div>
+        <button class="product-card__wish"><svg viewbox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+        <img alt="Pendientes Ruliña" class="product-card__img-product" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/Sub_categories_Evergreen_BestSellers.png?v=1778146674&width=540"/>
+        <img alt="Pendientes Ruliña modelo" class="product-card__img-model" loading="lazy" src="https://www.astridandmiyu.com/cdn/shop/files/Earrings_528fb9b5-db24-489a-bfbb-a6c7a512b556.png?v=1777625515&width=540"/>
+        <div class="product-card__quick-sizes"><div aria-label="Tallas disponibles" class="product-card__size-row"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div><button class="product-card__select-size" type="button">Seleccionar talla</button></div>
+      </div>
+      <div class="product-card__info">
+        <div class="product-card__name">Pendientes RULIÑA</div>
+        <div class="product-card__price">24,90 €</div>
+        <div class="product-card__material">Pendientes › Básicos</div>
+        <div class="product-card__swatches"><div class="swatch gold active"></div><div class="swatch silver"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEO BLOCK -->
+<div class="seo-block">
+  <h2 class="seo-block__title">Pendientes bañados en oro 18k — Joyería Ruskiña</h2>
+  <div class="seo-block__body">
+    <p>En Ruskiña creemos que los pendientes son mucho más que un accesorio: son una extensión de tu personalidad, una forma de expresión que habla antes de que lo hagas tú. Por eso nuestra colección de pendientes está pensada para acompañarte en cada momento, desde el día a día hasta las ocasiones más especiales, sin que tengas que renunciar ni a la calidad ni al estilo.</p>
+
+    <p>Todos nuestros pendientes están fabricados con plata de ley 925 y bañados en oro 18k mediante un proceso cuidadoso que garantiza una durabilidad excepcional. El resultado es una joya que mantiene su brillo con el paso del tiempo, resistente al uso diario y pensada para quienes buscan piezas que duren. Sabemos que invertir en joyería es una decisión importante, y queremos que cada pieza que elijas en Ruskiña sea una compra de la que te sientas orgullosa durante años.</p>
+
+    <p>Nuestra colección de pendientes se divide en varias familias para que encuentres exactamente lo que buscas. Los <strong>aros</strong> son uno de nuestros grandes éxitos: los tenemos en todos los tamaños, desde los más discretos y pegados al lóbulo hasta los más llamativos y estructurados. Son perfectos tanto para un look casual como para una noche especial. Los aros Oval y Rombo se han convertido en auténticos iconos de nuestra marca, con cientos de clientas fieles que los llevan a diario.</p>
+
+    <p>Si prefieres algo más delicado, nuestra línea de <strong>pendientes básicos</strong> es ideal para ti. Diseños limpios, elegantes y versátiles que funcionan solos o combinados con otras piezas. Los pendientes de perla son un ejemplo perfecto: un clásico reinventado con materiales de calidad superior y un acabado impecable. Son ese tipo de joya que nunca pasa de moda y que sienta bien a todo el mundo.</p>
+
+    <p>Para quienes buscan algo con más carácter, los <strong>pendientes de tendencia</strong> de Ruskiña son la elección perfecta. Diseños más atrevidos, inspirados en las últimas pasarelas pero con un sello propio que los hace únicos. Los pendientes Orbita, con su juego de formas entrelazadas, o los Bolboreta, con su silueta inspirada en la mariposa, son ejemplos de cómo en Ruskiña fusionamos tendencia y atemporalidad en una sola pieza.</p>
+
+    <p>También encontrarás en nuestra colección una selección de <strong>piercings</strong> y pendientes especiales para oreja, pensados para quienes disfrutan de crear looks únicos a través de la combinación de piezas en distintos puntos del oído. Desde pequeños studs hasta argollas finas para el cartílago, cada pieza está diseñada para que puedas construir tu propio estilo de manera libre y creativa.</p>
+
+    <p>En Ruskiña nos tomamos muy en serio el origen de nuestros materiales. Trabajamos con plata reciclada certificada siempre que es posible, y nuestro proceso de baño en oro 18k es respetuoso con el medioambiente. Creemos que la joyería bonita y la responsabilidad pueden ir de la mano, y ese es el compromiso que tenemos con nuestras clientas y con el planeta.</p>
+
+    <p>Todos nuestros pedidos se envían en packaging sostenible y elegante, perfecto para regalar. Si buscas un regalo especial para una persona especial, nuestros pendientes son siempre una elección acertada. Ofrecemos envío gratuito en pedidos superiores a 80€ y devoluciones fáciles, porque queremos que tu experiencia de compra sea tan buena como nuestras joyas.</p>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div>
+    <h2 class="newsletter-title">Únete a nuestra comunidad</h2>
+    <p class="newsletter-sub">Descubre novedades, ofertas exclusivas y looks de inspiración directamente en tu bandeja de entrada.</p>
+  </div>
+  <div class="newsletter-form">
+    <input placeholder="tu@email.com" type="email"/>
+    <button type="button">Suscribirme</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Ruskiña</div>
+      <p class="footer-tagline">Joyería artesanal bañada en oro 18k. Diseños atemporales para una vida que brilla.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Tienda</h4>
+      <ul>
+        <li><a href="categorias.html">Pulseras</a></li>
+        <li><a href="categorias.html">Collares</a></li>
+        <li><a href="categorias.html">Pendientes</a></li>
+        <li><a href="categorias.html">Aros</a></li>
+        <li><a href="categorias.html">Piercings</a></li>
+        <li><a href="categorias.html">Básicos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>INFO</h4>
+      <ul>
+        <li><a href="categorias.html">Categorías</a></li>
+        <li><a href="#">Quiénes somos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>TÉRMINOS</h4>
+      <ul>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Política de cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Ruskiña. Todos los derechos reservados.</span>
+    <div class="footer-bottom-right">
+      <p class="footer-credit">Diseñado con ❤️ <a href="https://seolife.es/" rel="nofollow noopener" target="_blank">SEOLife</a></p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/_ruskina/" rel="nofollow noopener" target="_blank">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mainNavLinks = document.getElementById('mainNavLinks');
+
+  if (menuToggle && mainNavLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNavLinks.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    mainNavLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNavLinks.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Swatches toggle
+  document.querySelectorAll('.product-card__swatches').forEach(wrap => {
+    wrap.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+      });
+    });
+  });
+
+  // Wishlist heart toggle
+  document.querySelectorAll('.product-card__wish').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const path = btn.querySelector('path');
+      if (btn.dataset.active === '1') {
+        path.style.fill = 'none';
+        btn.dataset.active = '0';
+      } else {
+        path.style.fill = 'white';
+        btn.dataset.active = '1';
+      }
+    });
+  });
+
+  // Newsletter
+  document.querySelectorAll('.newsletter-form button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.previousElementSibling;
+      if (input.value.includes('@')) {
+        btn.textContent = '¡Gracias! ✓';
+        btn.style.background = '#4a7c59';
+        input.value = '';
+      } else {
+        input.style.outline = '2px solid #c0392b';
+        setTimeout(() => input.style.outline = '', 1200);
+      }
+    });
+  });
+
+  // Subcategory pills active state
+  document.querySelectorAll('.subcat-pill').forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('.subcat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Filter button toggle
+  const filterBtn = document.querySelector('.filter-btn');
+  if (filterBtn) {
+    filterBtn.addEventListener('click', () => {
+      filterBtn.style.background = filterBtn.style.background ? '' : 'var(--dark)';
+    });
+  }
+
+
+  // Demo navigation: product and category cards
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', () => {
+      window.location.href = 'producto.html';
+    });
+  });
+
+  document.querySelectorAll('.cat-card, .subcat-pill').forEach(card => {
+    card.addEventListener('click', () => {
+      window.location.href = 'categorias.html';
+    });
+  });
+
+  document.querySelectorAll('.btn-add-cart, .btn-buy-now').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.location.href = 'producto.html';
+    });
+  });
+</script>
+
+</body>
+</html>
